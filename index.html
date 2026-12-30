@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحميل وصل: كل أجهزتك في نافذة واحدة</title>
+<meta name="description" content="برنامج عربي للتحكم بأجهزة ويندوز عن بُعد. كل جهاز في تبويب، بصورة واضحة واتصال مشفّر.">
+<meta name="theme-color" content="#0c332c">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0c332c;--deeper:#08241f;--mint:#8fe3c6;--pale:#e6f4ee;--ink:#10231e;--soft:#48605a;--line:#c3dcd2;--apricot:#ffb489}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pale);color:var(--ink);font:400 1rem/1.9 Alexandria,"Segoe UI",Tahoma,sans-serif}
+.w{max-width:1160px;margin:auto;padding:0 24px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--apricot);outline-offset:3px}
+
+header{background:var(--deep);color:var(--pale);padding:clamp(20px,4vw,44px) 0 clamp(150px,24vw,300px);overflow:hidden}
+.word{margin:0;font-weight:800;font-size:clamp(5.2rem,17vw,13rem);line-height:1.35;color:var(--mint);white-space:nowrap;text-align:center;height:1.35em}
+.say{display:grid;grid-template-columns:1fr auto;gap:24px 56px;align-items:center;margin-top:clamp(4px,1vw,14px)}
+.say p{margin:0;font-size:clamp(1.15rem,2.3vw,1.6rem);line-height:1.75;font-weight:500;max-width:25em;text-wrap:pretty}
+.get{display:block;background:var(--mint);color:var(--deeper);text-decoration:none;font-weight:700;font-size:1.15rem;line-height:1.5;padding:17px 40px;border-radius:14px;text-align:center;transition:background .2s}
+.get:hover{background:#b4f0da}
+.say small{display:block;margin-top:10px;font-size:.84rem;line-height:1.7;color:#a9cdc0;text-align:center}
+
+.demo{margin-top:calc(-1*clamp(110px,20vw,250px))}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+.tabs button{font:500 .98rem/1.5 inherit;font-family:inherit;color:var(--pale);background:#ffffff1c;border:0;border-radius:11px;padding:10px 20px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button:hover{background:#ffffff30}
+.tabs button[aria-selected=true]{background:var(--pale);color:var(--ink);font-weight:700}
+.shots{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:1272/808;box-shadow:0 30px 70px -30px #08241fb3}
+.shots img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}
+.shots img.on{opacity:1}
+.cap{text-align:center;color:var(--soft);font-size:.94rem;margin:18px auto 0;max-width:44em}
+kbd{font:500 .85em/1 Consolas,monospace;direction:ltr;unicode-bidi:isolate;display:inline-block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+
+section{padding-top:clamp(64px,10vw,120px)}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.5;font-weight:700;margin:0 0 28px;text-wrap:balance}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,7vw,96px)}
+.feat div{padding:22px 0;border-top:1px solid var(--line)}
+h3{font-size:1.12rem;font-weight:700;margin:0 0 4px}
+.feat p,.warn p{margin:0;color:var(--soft);max-width:34em}
+
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);counter-reset:n;position:relative}
+ol::before{content:"";position:absolute;top:19px;right:20px;left:calc(33.33% - 20px);height:4px;background:var(--deep)}
+ol li{counter-increment:n;padding-left:clamp(16px,3vw,40px);position:relative}
+ol li::before{content:counter(n);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--deep);color:var(--mint);font-weight:700;margin-bottom:16px;position:relative}
+ol p{margin:0;color:var(--soft)}
+
+.warn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,7vw,96px)}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:500}
+code{display:block;margin-top:8px;font:.8rem/1.7 Consolas,monospace;direction:ltr;text-align:left;overflow-wrap:anywhere}
+
+footer{background:var(--deep);color:#a9cdc0;margin-top:clamp(72px,11vw,130px);padding:clamp(36px,6vw,60px) 0;font-size:.9rem}
+footer .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer a:not(.get){color:var(--pale)}
+
+@media(max-width:820px){
+  .say{grid-template-columns:1fr}
+  .get{width:100%}
+  .feat,.warn{grid-template-columns:1fr}
+  .shots{margin:0 -10px;border-radius:12px}
+  ol{grid-template-columns:1fr;gap:28px}
+  ol::before{top:20px;bottom:90px;right:19px;left:auto;width:4px;height:auto}
+  ol li{display:grid;grid-template-columns:42px 1fr;column-gap:18px;padding:0}
+  ol li::before{grid-row:1/3}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="w">
+    <h1 class="word" aria-label="وصل"><span id="word" aria-hidden="true">وصـل</span></h1>
+    <div class="say">
+      <p>كل أجهزتك في نافذة واحدة. افتح جهاز المكتب من البيت، وبدّل إلى غيره بضغطة.</p>
+      <div>
+        <a class="get" href="WaslSetup.exe" download>تحميل لويندوز</a>
+        <small>نسخة تجريبية 0.7، 90 ميجابايت<br>ويندوز 10 و11 <bdi dir="ltr">(64-bit)</bdi></small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="w">
+  <div class="demo">
+    <div class="tabs" role="tablist" aria-label="جرّب التبديل بين جهازين">
+      <button role="tab" id="t0" aria-controls="shots" aria-selected="true">جهاز المكتب</button>
+      <button role="tab" id="t1" aria-controls="shots" aria-selected="false" tabindex="-1">جهاز المستودع</button>
+    </div>
+    <div class="shots" id="shots" role="tabpanel" aria-labelledby="t0">
+      <img class="on" src="office.webp" width="1272" height="808" alt="نافذة وصل وفيها تبويبان، والمعروض شاشة جهاز المكتب">
+      <img src="store.webp" width="1272" height="808" alt="النافذة نفسها بعد التبديل إلى جهاز المستودع" aria-hidden="true">
+    </div>
+    <p class="cap">التبديل داخل البرنامج بضغطة على التبويب، أو من الكيبورد: <kbd>Ctrl+Alt+1</kbd> و <kbd>Ctrl+Alt+2</kbd></p>
+  </div>
+
+  <section>
+    <h2>كأنك جالس أمام الجهاز</h2>
+    <div class="feat">
+      <div><h3>صورة لا تضحّي بالوضوح</h3><p>إذا ضعفت الشبكة يقل عدد الإطارات، ويبقى النص مقروءًا.</p></div>
+      <div><h3>ملفات ونصوص وصوت</h3><p>اسحب الملف إلى النافذة ليصل، وانسخ من جهاز والصق في آخر.</p></div>
+      <div><h3>تسجيل الجلسة</h3><p>احفظ ما يجري على الشاشة فيديو MP4 بجودة الجلسة نفسها.</p></div>
+      <div><h3>دخول بدون حضور</h3><p>ادخل إلى جهازك وأنت بعيد، بكلمة مرور ثابتة ورمز من جوالك.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ثلاث خطوات للاتصال</h2>
+    <ol>
+      <li><h3>ثبّته على الجهازين</h3><p>لا يحتاج التثبيت إلى صلاحيات مسؤول.</p></li>
+      <li><h3>اربطهما بسيرفر واحد</h3><p>شغّل السيرفر من الإعدادات على أحد الجهازين، واكتب العنوان الظاهر في كليهما. يكفي هذا إذا كانا على شبكة واحدة.</p></li>
+      <li><h3>اكتب المعرّف ووافق</h3><p>أدخل معرّف الجهاز الآخر وكلمة مروره، ثم اقبل الطلب من ذلك الجهاز.</p></li>
+    </ol>
+  </section>
+
+  <section class="warn">
+    <div>
+      <h2>لا تسمح إلا لمن تعرفه</h2>
+      <p>من يتصل بجهازك يرى شاشتك. لا تعطِ المعرّف وكلمة المرور لمن يتصل بك فجأة، حتى لو قال إنه من البنك أو من الدعم الفني.</p>
+      <p style="margin-top:12px">الاتصال مشفّر بين الجهازين، وكلمة المرور المؤقتة تتغير بعد كل جلسة.</p>
+    </div>
+    <div>
+      <h2>إذا حذّرك ويندوز</h2>
+      <p>البرنامج غير موقّع رقميًا بعد، لذلك يظهر تنبيه «ناشر غير معروف». تأكد أنك حمّلته من هذه الصفحة، ثم اختر «مزيد من المعلومات» و«التشغيل على أي حال».</p>
+      <details><summary>التحقق من الملف (SHA-256)</summary><code>f249cb3ca610ae5e19ce2a226c78bebaa915120e0834c8e38f8d18595e237661</code></details>
+    </div>
+  </section>
+</main>
+
+<footer><div class="w">
+  <span>يستخدم «وصل» مكتبات مفتوحة المصدر، منها FFmpeg برخصة LGPL. <a href="THIRD-PARTY.txt">المكتبات والرخص</a></span>
+  <a class="get" href="WaslSetup.exe" download>تحميل لويندوز</a>
+</div></footer>
+
+<script>
+// The kashida of the name stretches until it joins both sides of the page.
+(() => {
+  const s = document.getElementById('word'), box = s.parentElement, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const set = n => s.textContent = 'وص' + 'ـ'.repeat(n) + 'ل';
+  const most = () => { let n = 1; set(n); while (n < 80 && s.offsetWidth <= box.clientWidth) set(++n); return Math.max(1, n - 1); };
+  let run = 0;
+  const go = anim => {
+    const max = most(), me = ++run;
+    if (!anim || still) return set(max);
+    const t0 = performance.now(); set(1);
+    const step = t => { if (me !== run) return; const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); set(1 + Math.round((max - 1) * e)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  document.fonts.ready.then(() => go(true));
+  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; go(false); } });
+})();
+(() => {
+  const tabs = [...document.querySelectorAll('[role=tab]')], imgs = [...document.querySelectorAll('.shots img')], panel = document.getElementById('shots');
+  const pick = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    imgs.forEach((m, k) => { m.classList.toggle('on', k === i); m.toggleAttribute('aria-hidden', k !== i); if (k !== i) m.setAttribute('aria-hidden', 'true'); });
+    panel.setAttribute('aria-labelledby', 't' + i); if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => { t.onclick = () => pick(i); t.onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') pick(1 - i, true); }; });
+})();
+</script>
+</body>
+</html>
